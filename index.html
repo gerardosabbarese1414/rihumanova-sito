@@ -10,146 +10,110 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.rihumanova.it/">
 <link rel="canonical" href="https://www.rihumanova.it/">
+<meta name="theme-color" content="#F6F1EA">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
+@font-face{font-family:"Outfit";src:url("outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --text:#1d1d1f; --text-2:#6e6e73; --bg:#ffffff; --bg-2:#f5f5f7; --line:#e3e3e8;
-  --accent:#4C2A85; --accent-2:#7B4FD1; --accent-hover:#5d38a0; --lime:#D4FF3F; --ink:#120b22;
-  --shadow:0 2px 6px rgba(0,0,0,.04),0 18px 48px rgba(28,10,60,.10);
+  --ink:#1F1A17; --terra:#8A5A44; --terra-chiara:#D9A98F; --crema:#F6F1EA; --sabbia:#EDE4D8; --carta:#FCFAF6;
+  --testo-2:#6A5D54; --linea:rgba(31,26,23,.14);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.47;font-size:17px;letter-spacing:-.022em;overflow-x:hidden}
-a{color:var(--accent);text-decoration:none}
+body{margin:0;font-family:"Outfit",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--crema);-webkit-font-smoothing:antialiased;line-height:1.5;font-size:18px;font-weight:400;overflow-x:hidden}
+a{color:var(--terra);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap-wide{width:min(1200px,100% - 44px);margin-inline:auto}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.015em}
-.h-xl{font-size:clamp(42px,7vw,88px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
-.h-l{font-size:clamp(32px,4.6vw,58px);line-height:1.06;letter-spacing:-.03em;font-weight:700}
-.lead{font-size:clamp(19px,2.2vw,27px);line-height:1.32;color:var(--text-2);font-weight:400;letter-spacing:-.02em}
-.mx{max-width:720px;margin-inline:auto}
-.grad{background:linear-gradient(92deg,var(--accent) 0%,var(--accent-2) 55%,#B48CFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:15px 30px;border-radius:980px;font-size:17px;font-weight:500;background:var(--accent);color:#fff;transition:all .2s;box-shadow:0 8px 24px rgba(76,42,133,.28)}
-.btn:hover{background:var(--accent-hover);text-decoration:none;transform:translateY(-1px);box-shadow:0 12px 30px rgba(76,42,133,.34)}
-.btn-link{font-size:17px;font-weight:500}
-.btn-link::after{content:" ›"}
+a:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:4px}
+.wrap-wide{width:min(1120px,100% - 44px);margin-inline:auto}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em}
+.h-xl{font-size:clamp(32px,4.6vw,60px);line-height:1.08;letter-spacing:-.03em}
+.h-l{font-size:clamp(30px,4vw,50px);line-height:1.1;letter-spacing:-.025em}
+.lead{font-size:clamp(18px,1.9vw,22px);line-height:1.45;color:var(--testo-2);font-weight:300}
+.mx{max-width:680px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;padding:15px 30px;border-radius:980px;font-size:17px;font-weight:500;background:var(--ink);color:var(--crema);transition:background .2s}
+.btn:hover{background:var(--terra);text-decoration:none}
+.btn-link{font-size:17px;font-weight:500;color:var(--ink);border-bottom:2px solid var(--terra);padding-bottom:2px}
+.btn-link:hover{text-decoration:none;color:var(--terra)}
 .actions{display:flex;gap:28px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:36px}
-.kicker-top{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px;padding:8px 16px;border-radius:980px;background:rgba(76,42,133,.08);border:1px solid rgba(76,42,133,.12)}
-.kicker-top::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(212,255,63,.35)}
-.eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.eyebrow{display:block;font-size:16px;font-weight:500;color:var(--terra);margin-bottom:14px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
-.nav .wrap-wide{display:flex;align-items:center;justify-content:space-between;height:56px}
-.brand{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:600;font-size:18px;letter-spacing:-.02em}
-.brand:hover{text-decoration:none}
-.nav nav{display:flex;gap:30px;font-size:13px;align-items:center}
-.nav nav a{color:var(--text);opacity:.75;transition:opacity .2s}
-.nav nav a:hover{opacity:1;text-decoration:none}
-.nav .cta{font-size:13px;padding:8px 16px;border-radius:980px;background:var(--text);color:#fff;opacity:1}
-.nav .cta:hover{background:var(--accent)}
-@media (max-width:900px){.nav nav a:not(.cta){display:none}}
+.nav{position:sticky;top:0;z-index:30;background:rgba(246,241,234,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--linea)}
+.nav .wrap-wide{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center}
+.brand svg{display:block;height:30px;width:auto}
+.nav .cta{font-size:15px;font-weight:500;padding:9px 18px;border-radius:980px;background:var(--ink);color:var(--crema);transition:background .2s}
+.nav .cta:hover{background:var(--terra);text-decoration:none}
 
 /* hero */
-.hero{position:relative;padding:128px 0 100px;text-align:center;overflow:hidden;background:radial-gradient(1200px 600px at 50% -10%,#f1ebff 0%,#fff 60%)}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
-.blob.a{width:520px;height:520px;left:-160px;top:40px;background:#d9c8ff}
-.blob.b{width:420px;height:420px;right:-120px;top:160px;background:#e8ffb0}
-.blob.c{width:360px;height:360px;left:45%;bottom:-200px;background:#c9d8ff}
-.hero .wrap-wide{position:relative}
-.hero .h-xl{max-width:1000px;margin-inline:auto}
-.hero .lead{margin:28px auto 0;max-width:680px}
-.hero .diagram{margin:80px auto 0;width:min(900px,100%)}
-.hero .diagram svg{width:100%;height:auto;display:block}
-@keyframes dash{to{stroke-dashoffset:0}}
-.ring{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dash 2.6s ease-out .3s forwards}
-@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-.node{transform-origin:center;transform-box:fill-box;animation:pop .6s cubic-bezier(.2,.8,.2,1) forwards;opacity:0}
-.node.n1{animation-delay:.5s}.node.n2{animation-delay:.9s}.node.n3{animation-delay:1.3s}.node.n4{animation-delay:1.7s}.node.n5{animation-delay:2.1s}
+.hero{padding:96px 0 110px;text-align:center}
+.hero-logo{display:block;width:min(760px,100%);height:auto;margin:0 auto 64px;overflow:visible}
+.hero .azienda{font-size:16px;font-weight:500;color:var(--terra);margin:0 0 18px}
+.hero .h-xl{max-width:900px;margin-inline:auto}
+.hero .lead{margin:24px auto 0;max-width:660px}
+.hero .diagram{margin:88px auto 0;width:min(900px,100%)}
+.hero .diagram svg{width:100%;height:auto;display:block;font-family:"Outfit",system-ui,sans-serif}
 
-/* sections */
-section{padding:128px 0;position:relative}
-section.gray{background:var(--bg-2)}
+/* logo: la h si traccia, il punto cade al suo posto, il nome sale e «human» prende colore */
+.lg-h{stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;animation:lg-draw 1.25s cubic-bezier(.6,.05,.25,1) .25s forwards}
+@keyframes lg-draw{0%{stroke-dashoffset:1;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.lg-dot{transform-box:fill-box;transform-origin:center;opacity:0;animation:lg-drop .75s cubic-bezier(.3,1.5,.5,1) 1.3s forwards,lg-breath 4.5s ease-in-out 3.4s infinite}
+@keyframes lg-drop{0%{opacity:0;transform:translateY(-34px) scale(.3)}55%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes lg-breath{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.lg-l{opacity:0;transform:translateY(18px);animation:lg-rise .6s cubic-bezier(.2,.8,.2,1) calc(1.25s + var(--i)*65ms) forwards}
+@keyframes lg-rise{to{opacity:1;transform:none}}
+.lg-hu{fill:#1F1A17;animation:lg-rise .6s cubic-bezier(.2,.8,.2,1) calc(1.25s + var(--i)*65ms) forwards,lg-human .9s ease calc(2.1s + (var(--i) - 2)*90ms) forwards}
+@keyframes lg-human{to{fill:#8A5A44}}
+
+/* ciclo */
+@keyframes dash{to{stroke-dashoffset:0}}
+.ring{stroke-dasharray:1 1;stroke-dashoffset:1;animation:dash 2.4s ease-out 2.8s forwards}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.node{transform-origin:center;transform-box:fill-box;animation:pop .5s cubic-bezier(.2,.8,.2,1) forwards;opacity:0}
+.node.n1{animation-delay:3s}.node.n2{animation-delay:3.3s}.node.n3{animation-delay:3.6s}.node.n4{animation-delay:3.9s}.node.n5{animation-delay:4.2s}
+
+/* sezioni */
+.sezione{padding:112px 0;background:var(--sabbia)}
 .sec-head{text-align:center;margin-bottom:64px}
 .sec-head .lead{margin-top:20px}
-@media (max-width:760px){section{padding:84px 0}.sec-head{margin-bottom:40px}}
+@media (max-width:760px){.sezione{padding:76px 0}.sec-head{margin-bottom:40px}.hero{padding:64px 0 76px}.hero-logo{margin-bottom:44px}}
 
-/* tiles */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media (max-width:860px){.tiles{grid-template-columns:1fr}}
-.tile{background:#fff;border-radius:26px;padding:42px 36px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.03);transition:transform .25s,box-shadow .25s}
-.tile:hover{transform:translateY(-4px);box-shadow:0 4px 10px rgba(0,0,0,.05),0 28px 60px rgba(28,10,60,.16)}
-.tile .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:24px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 8px 20px rgba(76,42,133,.3)}
-.tile .ico svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tile h3{font-size:26px;line-height:1.12;margin-bottom:12px;letter-spacing:-.025em}
-.tile p{margin:0;color:var(--text-2);font-size:16px;line-height:1.5}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.tile{padding:34px 32px 8px 0}
+.tile + .tile{padding-left:32px;border-left:1px solid var(--linea)}
+@media (max-width:860px){.tiles{grid-template-columns:1fr}.tile,.tile + .tile{padding:28px 0;border-left:0}.tile + .tile{border-top:1px solid var(--linea)}}
+.tile .ico{margin-bottom:22px}
+.tile .ico svg{width:40px;height:40px;stroke:var(--terra);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.tile h3{font-size:26px;line-height:1.15;margin-bottom:10px}
+.tile p{margin:0;color:var(--testo-2);font-size:17px;line-height:1.5;font-weight:300}
 
-/* method */
-.method{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-@media (max-width:900px){.method{grid-template-columns:1fr;gap:40px}}
-.method .big{font-size:clamp(34px,4.4vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
-.method .big em{font-style:italic;font-weight:600}
-.method p{color:var(--text-2);font-size:19px;line-height:1.45;margin:22px 0 0}
-.steps{display:grid;gap:14px}
-.steps div{display:flex;gap:18px;align-items:center;background:#fff;border-radius:18px;padding:18px 22px;box-shadow:var(--shadow);transition:transform .25s}
-.steps div:hover{transform:translateX(6px)}
-.steps .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:700;font-size:15px}
-.steps b{display:block;font-size:17px;letter-spacing:-.02em}
-.steps span{color:var(--text-2);font-size:14px}
+.band{background:var(--ink);color:var(--crema);text-align:center;padding:112px 0}
+.band .q{font-size:clamp(26px,3.4vw,44px);line-height:1.2;font-weight:400;letter-spacing:-.02em;max-width:880px;margin:0 auto}
+.band .q span{color:var(--terra-chiara)}
 
-/* quote band */
-.band{background:radial-gradient(900px 500px at 80% 0%,#2a1657 0%,var(--ink) 55%);color:#fff;text-align:center;padding:110px 0}
-.band .q{font-size:clamp(26px,3.6vw,46px);line-height:1.18;font-weight:600;letter-spacing:-.03em;max-width:900px;margin:0 auto}
-.band .q span{color:var(--lime)}
-.band .pills{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px}
-.band .pills span{font-size:14px;padding:10px 18px;border-radius:980px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#d9d2ea}
+.contact-wrap{padding:112px 0}
+.contact{text-align:center;border-radius:40px;padding:88px 32px;background:var(--carta);border:1px solid var(--linea)}
+.contact .mail{font-size:clamp(20px,3vw,34px);font-weight:500;letter-spacing:-.02em;margin-top:32px;display:inline-block;color:var(--crema);padding:16px 34px;border-radius:980px;background:var(--ink);transition:background .2s}
+.contact .mail:hover{background:var(--terra);text-decoration:none}
+.contact .meta{color:var(--testo-2);font-size:15px;margin-top:32px;line-height:1.7}
+@media (max-width:760px){.contact-wrap{padding:76px 0}.contact{padding:56px 20px;border-radius:28px}}
 
-/* compliance strip */
-.compl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-@media (max-width:860px){.compl{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.compl{grid-template-columns:1fr}}
-.compl div{background:#fff;border-radius:22px;padding:30px 26px;box-shadow:var(--shadow);text-align:center}
-.compl .badge{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;padding:7px 14px;border-radius:980px;background:var(--ink);color:var(--lime);margin-bottom:14px}
-.compl span{display:block;font-size:15px;color:var(--text-2);line-height:1.45}
+footer{border-top:1px solid var(--linea);padding:28px 0 40px;font-size:13px;color:var(--testo-2);line-height:1.6}
+footer .wrap-wide{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 40px;flex-wrap:wrap}
+footer a{color:var(--testo-2);text-decoration:underline}
+footer strong{font-weight:500;color:var(--ink)}
+footer .links{display:flex;flex-direction:column;gap:6px;text-align:right}
+@media (max-width:760px){footer .links{text-align:left}}
 
-/* team */
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media (max-width:860px){.team{grid-template-columns:1fr}}
-.person{background:#fff;border-radius:26px;padding:42px 30px;text-align:center;box-shadow:var(--shadow);transition:transform .25s}
-.person:hover{transform:translateY(-4px)}
-.person .av{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;font-weight:600;font-size:28px;margin:0 auto 20px;letter-spacing:0;box-shadow:0 10px 24px rgba(76,42,133,.3);position:relative}
-.person .av::after{content:"";position:absolute;right:3px;bottom:5px;width:16px;height:16px;border-radius:50%;background:var(--lime);border:3px solid #fff}
-.person b{display:block;font-size:20px;letter-spacing:-.02em}
-.person span{color:var(--text-2);font-size:15px;display:block;margin-top:6px}
-
-/* contact */
-.contact-wrap{padding:128px 0}
-.contact{text-align:center;border-radius:36px;padding:92px 40px;background:linear-gradient(135deg,var(--ink) 0%,#3a1f73 60%,#5b35a8 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 40px 100px rgba(28,10,60,.35)}
-.contact::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;border:80px solid rgba(212,255,63,.12);right:-220px;top:-260px}
-.contact::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(123,79,209,.35);filter:blur(60px);left:-80px;bottom:-120px}
-.contact > *{position:relative}
-.contact .lead{color:#cfc5e8}
-.contact .mail{font-size:clamp(22px,3vw,36px);font-weight:600;letter-spacing:-.02em;margin-top:34px;display:inline-block;color:#fff;padding:16px 32px;border-radius:980px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);transition:background .2s}
-.contact .mail:hover{background:rgba(255,255,255,.18);text-decoration:none}
-.contact .meta{color:#b9b0cf;font-size:15px;margin-top:34px;line-height:1.7}
-
-footer{background:var(--bg-2);border-top:1px solid var(--line);padding:30px 0 44px;font-size:12px;color:var(--text-2);line-height:1.6}
-footer .wrap-wide{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--text-2)}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ring,.node{animation:none;stroke-dashoffset:0;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lg-h,.lg-dot,.lg-l,.lg-hu,.ring,.node{animation:none;opacity:1;transform:none;stroke-dashoffset:0}.lg-hu{fill:#8A5A44}html{scroll-behavior:auto}}
 </style>
 </head>
 <body id="top">
 
 <div class="nav">
   <div class="wrap-wide">
-    <a class="brand" href="#top" aria-label="Rihumanova">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 290" height="30" aria-hidden="true" style="display:block;width:auto"><g transform="translate(19.00 9.00) scale(2.0000)"><path d="M28 14 L28 88 M28 64 C28 50 36 43 46 43 C56 43 64 50 64 64 L64 88" fill="none" stroke="#1F1A17" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="19" r="10" fill="#8A5A44"/></g><path d="M231.9 200V128.75H245.4V137Q246 136.1 246.6 135.35Q252.9 127.25 264.75 127.25Q270.15 127.25 274.5 129.12Q278.85 131 282.6 135.35L273.75 144.5Q271.5 142.1 268.8 141.05Q266.1 140 262.5 140Q255 140 250.2 144.8Q245.4 149.6 245.4 159.35V200Z" fill="#1F1A17"/><path d="M296.1 200V128.75H309.6V200ZM302.85 114.5Q299.1 114.5 296.7 112.03Q294.3 109.55 294.3 105.8Q294.3 102.2 296.7 99.72Q299.1 97.25 302.85 97.25Q306.6 97.25 309 99.72Q311.4 102.2 311.4 105.8Q311.4 109.55 309 112.03Q306.6 114.5 302.85 114.5Z" fill="#1F1A17"/><path d="M378.3 200V158.45Q378.3 152 374.25 147.95Q370.2 143.9 363.75 143.9Q359.55 143.9 356.25 145.7Q352.95 147.5 351.08 150.8Q349.2 154.1 349.2 158.45V200H329.55V91.55H349.2V134.15Q351.75 131.6 355.2 129.65Q361.5 126.05 369.75 126.05Q378 126.05 384.38 129.65Q390.75 133.25 394.35 139.55Q397.95 145.85 397.95 154.1V200Z" fill="#8A5A44"/><path d="M445.95 201.5Q436.35 201.5 428.93 197.45Q421.5 193.4 417.3 186.2Q413.1 179 413.1 169.55V127.55H432.9V169.1Q432.9 173.6 434.4 176.82Q435.9 180.05 438.9 181.7Q441.9 183.35 445.95 183.35Q452.1 183.35 455.55 179.6Q459 175.85 459 169.1V127.55H478.65V169.55Q478.65 179.15 474.53 186.35Q470.4 193.55 462.98 197.53Q455.55 201.5 445.95 201.5Z" fill="#8A5A44"/><path d="M495.45 200V127.55H515.1V133.85Q517.65 131.3 521.1 129.35Q527.4 126.05 535.35 126.05Q542.85 126.05 549 129.35Q554.1 132.2 557.55 137Q561.15 132.35 566.4 129.5Q573 126.05 581.1 126.05Q589.2 126.05 595.65 129.43Q602.1 132.8 605.85 139.1Q609.6 145.4 609.6 154.1V200H589.95V157.25Q589.95 150.95 585.98 147.43Q582 143.9 576.15 143.9Q572.4 143.9 569.17 145.48Q565.95 147.05 564.15 150.05Q562.35 153.05 562.35 157.25V200H542.7V157.25Q542.7 150.95 538.73 147.43Q534.75 143.9 528.9 143.9Q525 143.9 521.85 145.48Q518.7 147.05 516.9 150.05Q515.1 153.05 515.1 157.25V200Z" fill="#8A5A44"/><path d="M657 201.5Q647.1 201.5 639.15 196.55Q631.2 191.6 626.7 183.05Q622.2 174.5 622.2 163.85Q622.2 153.05 626.7 144.5Q631.2 135.95 639.15 131Q647.1 126.05 657 126.05Q664.8 126.05 670.95 129.2Q675 131.3 678 134.45V127.55H697.5V200H678V192.95Q675 196.1 670.95 198.2Q664.8 201.5 657 201.5ZM660.6 183.35Q668.85 183.35 673.95 177.88Q679.05 172.4 679.05 163.7Q679.05 158 676.72 153.57Q674.4 149.15 670.27 146.68Q666.15 144.2 660.6 144.2Q655.2 144.2 651.08 146.68Q646.95 149.15 644.62 153.57Q642.3 158 642.3 163.7Q642.3 169.55 644.62 173.98Q646.95 178.4 651.08 180.88Q655.2 183.35 660.6 183.35Z" fill="#8A5A44"/><path d="M764.85 200V158.45Q764.85 152 760.8 147.95Q756.75 143.9 750.3 143.9Q746.1 143.9 742.8 145.7Q739.5 147.5 737.62 150.8Q735.75 154.1 735.75 158.45V200H716.1V127.55H735.75V134.3Q738.45 131.6 742.05 129.65Q748.5 126.05 756.75 126.05Q764.7 126.05 771 130.03Q777.3 134 780.9 140.38Q784.5 146.75 784.5 154.1V200Z" fill="#8A5A44"/><path d="M835.35 201.5Q824.85 201.5 816.45 196.55Q808.05 191.6 803.1 183.12Q798.15 174.65 798.15 164.15Q798.15 153.8 803.1 145.48Q808.05 137.15 816.45 132.2Q824.85 127.25 835.35 127.25Q845.7 127.25 854.17 132.12Q862.65 137 867.6 145.4Q872.55 153.8 872.55 164.15Q872.55 174.65 867.6 183.12Q862.65 191.6 854.17 196.55Q845.7 201.5 835.35 201.5ZM835.35 188.45Q842.1 188.45 847.35 185.3Q852.6 182.15 855.6 176.68Q858.6 171.2 858.6 164.15Q858.6 157.25 855.52 151.85Q852.45 146.45 847.27 143.38Q842.1 140.3 835.35 140.3Q828.6 140.3 823.35 143.38Q818.1 146.45 815.1 151.85Q812.1 157.25 812.1 164.15Q812.1 171.2 815.1 176.68Q818.1 182.15 823.35 185.3Q828.6 188.45 835.35 188.45Z" fill="#1F1A17"/><path d="M913.35 200 880.65 128.75H895.65L917.55 179L939.6 128.75H954L921.3 200Z" fill="#1F1A17"/><path d="M997.05 201.5Q987.3 201.5 979.35 196.62Q971.4 191.75 966.83 183.35Q962.25 174.95 962.25 164.45Q962.25 153.95 966.83 145.55Q971.4 137.15 979.27 132.2Q987.15 127.25 997.05 127.25Q1005.15 127.25 1011.6 130.55Q1017.15 133.55 1020.75 138.5V128.75H1034.4V200H1020.75V190.4Q1017.15 195.2 1011.75 198.05Q1005.3 201.5 997.05 201.5ZM999.3 188.75Q1009.35 188.75 1015.5 181.93Q1021.65 175.1 1021.65 164.45Q1021.65 157.1 1018.88 151.62Q1016.1 146.15 1011 143.07Q1005.9 140 999.15 140Q992.4 140 987.23 143.15Q982.05 146.3 979.12 151.78Q976.2 157.25 976.2 164.3Q976.2 171.5 979.12 176.97Q982.05 182.45 987.3 185.6Q992.55 188.75 999.3 188.75Z" fill="#1F1A17"/></svg>
-    </a>
+    <a class="brand" href="#top" aria-label="Rihumanova"><svg xmlns="http://www.w3.org/2000/svg" viewBox="56 18 984 188" height="30" aria-hidden="true"><g transform="translate(19 9) scale(2)"><path d="M28 14 L28 88 M28 64 C28 50 36 43 46 43 C56 43 64 50 64 64 L64 88" fill="none" stroke="#1F1A17" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="19" r="10" fill="#8A5A44"/></g><path d="M231.9 200V128.75H245.4V137Q246 136.1 246.6 135.35Q252.9 127.25 264.75 127.25Q270.15 127.25 274.5 129.12Q278.85 131 282.6 135.35L273.75 144.5Q271.5 142.1 268.8 141.05Q266.1 140 262.5 140Q255 140 250.2 144.8Q245.4 149.6 245.4 159.35V200Z" fill="#1F1A17"/><path d="M296.1 200V128.75H309.6V200ZM302.85 114.5Q299.1 114.5 296.7 112.03Q294.3 109.55 294.3 105.8Q294.3 102.2 296.7 99.72Q299.1 97.25 302.85 97.25Q306.6 97.25 309 99.72Q311.4 102.2 311.4 105.8Q311.4 109.55 309 112.03Q306.6 114.5 302.85 114.5Z" fill="#1F1A17"/><path d="M378.3 200V158.45Q378.3 152 374.25 147.95Q370.2 143.9 363.75 143.9Q359.55 143.9 356.25 145.7Q352.95 147.5 351.08 150.8Q349.2 154.1 349.2 158.45V200H329.55V91.55H349.2V134.15Q351.75 131.6 355.2 129.65Q361.5 126.05 369.75 126.05Q378 126.05 384.38 129.65Q390.75 133.25 394.35 139.55Q397.95 145.85 397.95 154.1V200Z" fill="#8A5A44"/><path d="M445.95 201.5Q436.35 201.5 428.93 197.45Q421.5 193.4 417.3 186.2Q413.1 179 413.1 169.55V127.55H432.9V169.1Q432.9 173.6 434.4 176.82Q435.9 180.05 438.9 181.7Q441.9 183.35 445.95 183.35Q452.1 183.35 455.55 179.6Q459 175.85 459 169.1V127.55H478.65V169.55Q478.65 179.15 474.53 186.35Q470.4 193.55 462.98 197.53Q455.55 201.5 445.95 201.5Z" fill="#8A5A44"/><path d="M495.45 200V127.55H515.1V133.85Q517.65 131.3 521.1 129.35Q527.4 126.05 535.35 126.05Q542.85 126.05 549 129.35Q554.1 132.2 557.55 137Q561.15 132.35 566.4 129.5Q573 126.05 581.1 126.05Q589.2 126.05 595.65 129.43Q602.1 132.8 605.85 139.1Q609.6 145.4 609.6 154.1V200H589.95V157.25Q589.95 150.95 585.98 147.43Q582 143.9 576.15 143.9Q572.4 143.9 569.17 145.48Q565.95 147.05 564.15 150.05Q562.35 153.05 562.35 157.25V200H542.7V157.25Q542.7 150.95 538.73 147.43Q534.75 143.9 528.9 143.9Q525 143.9 521.85 145.48Q518.7 147.05 516.9 150.05Q515.1 153.05 515.1 157.25V200Z" fill="#8A5A44"/><path d="M657 201.5Q647.1 201.5 639.15 196.55Q631.2 191.6 626.7 183.05Q622.2 174.5 622.2 163.85Q622.2 153.05 626.7 144.5Q631.2 135.95 639.15 131Q647.1 126.05 657 126.05Q664.8 126.05 670.95 129.2Q675 131.3 678 134.45V127.55H697.5V200H678V192.95Q675 196.1 670.95 198.2Q664.8 201.5 657 201.5ZM660.6 183.35Q668.85 183.35 673.95 177.88Q679.05 172.4 679.05 163.7Q679.05 158 676.72 153.57Q674.4 149.15 670.27 146.68Q666.15 144.2 660.6 144.2Q655.2 144.2 651.08 146.68Q646.95 149.15 644.62 153.57Q642.3 158 642.3 163.7Q642.3 169.55 644.62 173.98Q646.95 178.4 651.08 180.88Q655.2 183.35 660.6 183.35Z" fill="#8A5A44"/><path d="M764.85 200V158.45Q764.85 152 760.8 147.95Q756.75 143.9 750.3 143.9Q746.1 143.9 742.8 145.7Q739.5 147.5 737.62 150.8Q735.75 154.1 735.75 158.45V200H716.1V127.55H735.75V134.3Q738.45 131.6 742.05 129.65Q748.5 126.05 756.75 126.05Q764.7 126.05 771 130.03Q777.3 134 780.9 140.38Q784.5 146.75 784.5 154.1V200Z" fill="#8A5A44"/><path d="M835.35 201.5Q824.85 201.5 816.45 196.55Q808.05 191.6 803.1 183.12Q798.15 174.65 798.15 164.15Q798.15 153.8 803.1 145.48Q808.05 137.15 816.45 132.2Q824.85 127.25 835.35 127.25Q845.7 127.25 854.17 132.12Q862.65 137 867.6 145.4Q872.55 153.8 872.55 164.15Q872.55 174.65 867.6 183.12Q862.65 191.6 854.17 196.55Q845.7 201.5 835.35 201.5ZM835.35 188.45Q842.1 188.45 847.35 185.3Q852.6 182.15 855.6 176.68Q858.6 171.2 858.6 164.15Q858.6 157.25 855.52 151.85Q852.45 146.45 847.27 143.38Q842.1 140.3 835.35 140.3Q828.6 140.3 823.35 143.38Q818.1 146.45 815.1 151.85Q812.1 157.25 812.1 164.15Q812.1 171.2 815.1 176.68Q818.1 182.15 823.35 185.3Q828.6 188.45 835.35 188.45Z" fill="#1F1A17"/><path d="M913.35 200 880.65 128.75H895.65L917.55 179L939.6 128.75H954L921.3 200Z" fill="#1F1A17"/><path d="M997.05 201.5Q987.3 201.5 979.35 196.62Q971.4 191.75 966.83 183.35Q962.25 174.95 962.25 164.45Q962.25 153.95 966.83 145.55Q971.4 137.15 979.27 132.2Q987.15 127.25 997.05 127.25Q1005.15 127.25 1011.6 130.55Q1017.15 133.55 1020.75 138.5V128.75H1034.4V200H1020.75V190.4Q1017.15 195.2 1011.75 198.05Q1005.3 201.5 997.05 201.5ZM999.3 188.75Q1009.35 188.75 1015.5 181.93Q1021.65 175.1 1021.65 164.45Q1021.65 157.1 1018.88 151.62Q1016.1 146.15 1011 143.07Q1005.9 140 999.15 140Q992.4 140 987.23 143.15Q982.05 146.3 979.12 151.78Q976.2 157.25 976.2 164.3Q976.2 171.5 979.12 176.97Q982.05 182.45 987.3 185.6Q992.55 188.75 999.3 188.75Z" fill="#1F1A17"/></svg></a>
     <nav>
       <a class="cta" href="#contatti">Contattaci</a>
     </nav>
@@ -157,52 +121,39 @@ footer a{color:var(--text-2)}
 </div>
 
 <section class="hero">
-  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
-  <div class="wrap-wide">
-    <div class="kicker-top">Rihumanova S.r.l. · Startup innovativa</div>
-    <h1 class="h-xl">Piattaforme digitali che generano percorsi personalizzati <span class="grad">e li adattano nel tempo.</span></h1>
+    <div class="wrap-wide">
+        <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="40 -6 1016 222" role="img" aria-label="Rihumanova"><g transform="translate(19 9) scale(2)"><path class="lg-h" pathLength="1" d="M28 14 L28 88 M28 64 C28 50 36 43 46 43 C56 43 64 50 64 64 L64 88" fill="none" stroke="#1F1A17" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle class="lg-dot" cx="64" cy="19" r="10" fill="#8A5A44"/></g><path class="lg-l" style="--i:0" d="M231.9 200V128.75H245.4V137Q246 136.1 246.6 135.35Q252.9 127.25 264.75 127.25Q270.15 127.25 274.5 129.12Q278.85 131 282.6 135.35L273.75 144.5Q271.5 142.1 268.8 141.05Q266.1 140 262.5 140Q255 140 250.2 144.8Q245.4 149.6 245.4 159.35V200Z" fill="#1F1A17"/><path class="lg-l" style="--i:1" d="M296.1 200V128.75H309.6V200ZM302.85 114.5Q299.1 114.5 296.7 112.03Q294.3 109.55 294.3 105.8Q294.3 102.2 296.7 99.72Q299.1 97.25 302.85 97.25Q306.6 97.25 309 99.72Q311.4 102.2 311.4 105.8Q311.4 109.55 309 112.03Q306.6 114.5 302.85 114.5Z" fill="#1F1A17"/><path class="lg-l lg-hu" style="--i:2" d="M378.3 200V158.45Q378.3 152 374.25 147.95Q370.2 143.9 363.75 143.9Q359.55 143.9 356.25 145.7Q352.95 147.5 351.08 150.8Q349.2 154.1 349.2 158.45V200H329.55V91.55H349.2V134.15Q351.75 131.6 355.2 129.65Q361.5 126.05 369.75 126.05Q378 126.05 384.38 129.65Q390.75 133.25 394.35 139.55Q397.95 145.85 397.95 154.1V200Z" fill="#8A5A44"/><path class="lg-l lg-hu" style="--i:3" d="M445.95 201.5Q436.35 201.5 428.93 197.45Q421.5 193.4 417.3 186.2Q413.1 179 413.1 169.55V127.55H432.9V169.1Q432.9 173.6 434.4 176.82Q435.9 180.05 438.9 181.7Q441.9 183.35 445.95 183.35Q452.1 183.35 455.55 179.6Q459 175.85 459 169.1V127.55H478.65V169.55Q478.65 179.15 474.53 186.35Q470.4 193.55 462.98 197.53Q455.55 201.5 445.95 201.5Z" fill="#8A5A44"/><path class="lg-l lg-hu" style="--i:4" d="M495.45 200V127.55H515.1V133.85Q517.65 131.3 521.1 129.35Q527.4 126.05 535.35 126.05Q542.85 126.05 549 129.35Q554.1 132.2 557.55 137Q561.15 132.35 566.4 129.5Q573 126.05 581.1 126.05Q589.2 126.05 595.65 129.43Q602.1 132.8 605.85 139.1Q609.6 145.4 609.6 154.1V200H589.95V157.25Q589.95 150.95 585.98 147.43Q582 143.9 576.15 143.9Q572.4 143.9 569.17 145.48Q565.95 147.05 564.15 150.05Q562.35 153.05 562.35 157.25V200H542.7V157.25Q542.7 150.95 538.73 147.43Q534.75 143.9 528.9 143.9Q525 143.9 521.85 145.48Q518.7 147.05 516.9 150.05Q515.1 153.05 515.1 157.25V200Z" fill="#8A5A44"/><path class="lg-l lg-hu" style="--i:5" d="M657 201.5Q647.1 201.5 639.15 196.55Q631.2 191.6 626.7 183.05Q622.2 174.5 622.2 163.85Q622.2 153.05 626.7 144.5Q631.2 135.95 639.15 131Q647.1 126.05 657 126.05Q664.8 126.05 670.95 129.2Q675 131.3 678 134.45V127.55H697.5V200H678V192.95Q675 196.1 670.95 198.2Q664.8 201.5 657 201.5ZM660.6 183.35Q668.85 183.35 673.95 177.88Q679.05 172.4 679.05 163.7Q679.05 158 676.72 153.57Q674.4 149.15 670.27 146.68Q666.15 144.2 660.6 144.2Q655.2 144.2 651.08 146.68Q646.95 149.15 644.62 153.57Q642.3 158 642.3 163.7Q642.3 169.55 644.62 173.98Q646.95 178.4 651.08 180.88Q655.2 183.35 660.6 183.35Z" fill="#8A5A44"/><path class="lg-l lg-hu" style="--i:6" d="M764.85 200V158.45Q764.85 152 760.8 147.95Q756.75 143.9 750.3 143.9Q746.1 143.9 742.8 145.7Q739.5 147.5 737.62 150.8Q735.75 154.1 735.75 158.45V200H716.1V127.55H735.75V134.3Q738.45 131.6 742.05 129.65Q748.5 126.05 756.75 126.05Q764.7 126.05 771 130.03Q777.3 134 780.9 140.38Q784.5 146.75 784.5 154.1V200Z" fill="#8A5A44"/><path class="lg-l" style="--i:7" d="M835.35 201.5Q824.85 201.5 816.45 196.55Q808.05 191.6 803.1 183.12Q798.15 174.65 798.15 164.15Q798.15 153.8 803.1 145.48Q808.05 137.15 816.45 132.2Q824.85 127.25 835.35 127.25Q845.7 127.25 854.17 132.12Q862.65 137 867.6 145.4Q872.55 153.8 872.55 164.15Q872.55 174.65 867.6 183.12Q862.65 191.6 854.17 196.55Q845.7 201.5 835.35 201.5ZM835.35 188.45Q842.1 188.45 847.35 185.3Q852.6 182.15 855.6 176.68Q858.6 171.2 858.6 164.15Q858.6 157.25 855.52 151.85Q852.45 146.45 847.27 143.38Q842.1 140.3 835.35 140.3Q828.6 140.3 823.35 143.38Q818.1 146.45 815.1 151.85Q812.1 157.25 812.1 164.15Q812.1 171.2 815.1 176.68Q818.1 182.15 823.35 185.3Q828.6 188.45 835.35 188.45Z" fill="#1F1A17"/><path class="lg-l" style="--i:8" d="M913.35 200 880.65 128.75H895.65L917.55 179L939.6 128.75H954L921.3 200Z" fill="#1F1A17"/><path class="lg-l" style="--i:9" d="M997.05 201.5Q987.3 201.5 979.35 196.62Q971.4 191.75 966.83 183.35Q962.25 174.95 962.25 164.45Q962.25 153.95 966.83 145.55Q971.4 137.15 979.27 132.2Q987.15 127.25 997.05 127.25Q1005.15 127.25 1011.6 130.55Q1017.15 133.55 1020.75 138.5V128.75H1034.4V200H1020.75V190.4Q1017.15 195.2 1011.75 198.05Q1005.3 201.5 997.05 201.5ZM999.3 188.75Q1009.35 188.75 1015.5 181.93Q1021.65 175.1 1021.65 164.45Q1021.65 157.1 1018.88 151.62Q1016.1 146.15 1011 143.07Q1005.9 140 999.15 140Q992.4 140 987.23 143.15Q982.05 146.3 979.12 151.78Q976.2 157.25 976.2 164.3Q976.2 171.5 979.12 176.97Q982.05 182.45 987.3 185.6Q992.55 188.75 999.3 188.75Z" fill="#1F1A17"/></svg>
+    <p class="azienda">Rihumanova S.r.l., startup innovativa</p>
+    <h1 class="h-xl">Piattaforme digitali che generano percorsi personalizzati e li adattano nel tempo.</h1>
     <p class="lead">Software ad alto valore tecnologico che apprende dalle cause dichiarate di mancata aderenza e dalle risposte individuali, con la supervisione di operatori abilitati.</p>
     <div class="actions">
       <a class="btn" href="#contatti">Contattaci</a>
       <a class="btn-link" href="#cosa-facciamo">Cosa facciamo</a>
     </div>
 
-    <div class="diagram" aria-label="Il ciclo: scostamento, causa, proposta, supervisione, esito">
-      <svg viewBox="0 0 900 360" role="img">
-        <defs>
-          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#4C2A85"/><stop offset="1" stop-color="#B48CFF"/></linearGradient>
-          <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1c0a3c" flood-opacity=".14"/></filter>
-        </defs>
-        <path class="ring" d="M 120 180 C 120 90, 230 60, 450 60 C 670 60, 780 90, 780 180 C 780 270, 670 300, 450 300 C 230 300, 120 270, 120 180 Z" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
-        <g class="node n1" filter="url(#sh)"><rect x="40" y="140" width="160" height="80" rx="20" fill="#fff"/><text x="120" y="172" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#4C2A85" letter-spacing="1.5">SCOSTAMENTO</text><text x="120" y="198" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="16" fill="#1d1d1f">«Non fatto»</text></g>
-        <g class="node n2" filter="url(#sh)"><rect x="240" y="20" width="180" height="80" rx="20" fill="#fff"/><text x="330" y="52" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#4C2A85" letter-spacing="1.5">CAUSA</text><text x="330" y="78" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="16" fill="#1d1d1f">«Perché?» dichiarato</text></g>
-        <g class="node n3" filter="url(#sh)"><rect x="480" y="20" width="180" height="80" rx="20" fill="#fff"/><text x="570" y="52" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#4C2A85" letter-spacing="1.5">PROPOSTA</text><text x="570" y="78" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="16" fill="#1d1d1f">Intervento mirato</text></g>
-        <g class="node n4" filter="url(#sh)"><rect x="700" y="140" width="160" height="80" rx="20" fill="#1d1d1f"/><text x="780" y="172" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#D4FF3F" letter-spacing="1.5">SUPERVISIONE</text><text x="780" y="198" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="16" fill="#fff">Una persona approva</text></g>
-        <g class="node n5" filter="url(#sh)"><rect x="350" y="260" width="200" height="80" rx="20" fill="#fff"/><text x="450" y="292" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#4C2A85" letter-spacing="1.5">ESITO</text><text x="450" y="318" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="16" fill="#1d1d1f">Misurato. Il piano impara.</text></g>
-      </svg>
-    </div>
+    <div class="diagram"><svg viewBox="0 0 900 360" role="img" aria-label="Il ciclo: scostamento, causa, proposta, supervisione, esito"><path class="ring" pathLength="1" d="M 120 180 C 120 90, 230 60, 450 60 C 670 60, 780 90, 780 180 C 780 270, 670 300, 450 300 C 230 300, 120 270, 120 180 Z" fill="none" stroke="#8A5A44" stroke-width="2.5" stroke-linecap="round"/><g class="node n1"><rect x="30" y="140" width="180" height="80" rx="40" fill="#FCFAF6" stroke="#1F1A17" stroke-opacity=".18"/><text x="120" y="173" text-anchor="middle" font-size="14" font-weight="500" fill="#8A5A44">Scostamento</text><text x="120" y="197" text-anchor="middle" font-size="16" fill="#1F1A17">«Non fatto»</text></g><g class="node n2"><rect x="235" y="20" width="190" height="80" rx="40" fill="#FCFAF6" stroke="#1F1A17" stroke-opacity=".18"/><text x="330" y="53" text-anchor="middle" font-size="14" font-weight="500" fill="#8A5A44">Causa</text><text x="330" y="77" text-anchor="middle" font-size="16" fill="#1F1A17">«Perché?» dichiarato</text></g><g class="node n3"><rect x="475" y="20" width="190" height="80" rx="40" fill="#FCFAF6" stroke="#1F1A17" stroke-opacity=".18"/><text x="570" y="53" text-anchor="middle" font-size="14" font-weight="500" fill="#8A5A44">Proposta</text><text x="570" y="77" text-anchor="middle" font-size="16" fill="#1F1A17">Intervento mirato</text></g><g class="node n4"><rect x="685" y="140" width="190" height="80" rx="40" fill="#1F1A17"/><text x="780" y="173" text-anchor="middle" font-size="14" font-weight="500" fill="#D9A98F">Supervisione</text><text x="780" y="197" text-anchor="middle" font-size="16" fill="#F6F1EA">Una persona approva</text></g><g class="node n5"><rect x="340" y="260" width="220" height="80" rx="40" fill="#FCFAF6" stroke="#1F1A17" stroke-opacity=".18"/><text x="450" y="293" text-anchor="middle" font-size="14" font-weight="500" fill="#8A5A44">Esito</text><text x="450" y="317" text-anchor="middle" font-size="16" fill="#1F1A17">Misurato. Il piano impara.</text></g></svg></div>
   </div>
 </section>
 
-<section class="gray" id="cosa-facciamo">
+<section class="sezione" id="cosa-facciamo">
   <div class="wrap-wide">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="eyebrow">Cosa facciamo</span>
-      <h2 class="h-l">Sviluppo, produzione e commercializzazione <span class="grad">di software innovativo.</span></h2>
+      <h2 class="h-l">Sviluppo, produzione e commercializzazione di software innovativo.</h2>
       <p class="lead mx">Applicazioni e piattaforme digitali basate su sistemi di intelligenza artificiale, automazione dei processi e analisi dei dati, erogate anche in modalità SaaS.</p>
     </div>
     <div class="tiles">
-      <div class="tile rv">
+      <div class="tile">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1 2 7v1a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4v-1a4 4 0 0 1 2-7V7a4 4 0 0 1 4-4z"/><path d="M12 8v8M9 12h6"/></svg></div>
         <h3>Intelligenza artificiale</h3>
         <p>Sistemi che apprendono dai dati reali. L'AI propone, la persona decide.</p>
       </div>
-      <div class="tile rv">
+      <div class="tile">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></div>
         <h3>Automazione dei processi</h3>
         <p>Protocolli che si adattano nel tempo, con approvazione di operatori abilitati.</p>
       </div>
-      <div class="tile rv">
+      <div class="tile">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg></div>
         <h3>Analisi dei dati</h3>
         <p>Dalle cause dichiarate alle risposte individuali: un dato per persona.</p>
@@ -212,37 +163,41 @@ footer a{color:var(--text-2)}
 </section>
 
 <div class="band">
-  <div class="wrap-wide rv">
+  <div class="wrap-wide">
     <p class="q">Non innoviamo nell'analisi né nella raccomandazione. Innoviamo nel far sì che il percorso <span>venga seguito davvero.</span></p>
   </div>
 </div>
 
 <div class="contact-wrap" id="contatti">
   <div class="wrap-wide">
-    <div class="contact rv">
+    <div class="contact">
       <h2 class="h-l">Parliamone.</h2>
       <p class="lead mx" style="margin-top:18px">Scrivici per una presentazione.</p>
       <a class="mail" href="mailto:giusy@rihumanova.it">giusy@rihumanova.it</a>
-      <p class="meta">Rihumanova S.r.l.<br>Via Giovanni Amendola 24 · 84025 Eboli (SA)<br>P. IVA 06459490659</p>
+      <p class="meta">Rihumanova S.r.l.<br>Via Giovanni Amendola 24, 84025 Eboli (SA)<br>P. IVA 06459490659</p>
     </div>
   </div>
 </div>
 
 <footer>
   <div class="wrap-wide">
-    <div>Copyright © 2026 Rihumanova S.r.l. Tutti i diritti riservati. Via Giovanni Amendola 24, 84025 Eboli (SA) · P. IVA 06459490659.</div>
-    <div><a href="privacy.html">Privacy</a></div>
+    <div class="legal">
+      <strong>RIHUMANOVA S.r.l.</strong> – Startup innovativa iscritta nella sezione speciale del Registro delle Imprese<br>
+      Sede legale: Via Giovanni Amendola 24, 84025 Eboli (SA)<br>
+      P.IVA e C.F. 06459490659 – Registro Imprese di Salerno, REA SA-524947<br>
+      <!-- DA AGGIORNARE: portare a € 11.000,00 quando la Camera di Commercio iscrive l'aumento di capitale -->
+      Capitale sociale € 10.000,00 i.v.<br>
+      PEC: <a href="mailto:rihumanova@legalmail.it">rihumanova@legalmail.it</a>
+    </div>
+    <div class="links">
+      <!-- DA ATTIVARE alla pubblicazione della vetrina (entro il 23/12): togliere questo commento e inserire l'URL della scheda su startup.registroimprese.it
+      <a href="URL-SCHEDA-STARTUP" target="_blank" rel="noopener">Profilo startup innovativa</a>
+      -->
+      <a href="privacy.html">Privacy</a>
+      <span class="copy">© 2026 Rihumanova S.r.l.</span>
+    </div>
   </div>
 </footer>
 
-<script>
-(function(){
-  var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
-  els.forEach(function(e,i){e.style.transitionDelay=(i%3)*80+'ms';io.observe(e)});
-  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},1500);
-})();
-</script>
 </body>
 </html>
